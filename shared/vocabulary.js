@@ -1,0 +1,487 @@
+(() => {
+  const categories = {
+    violence_death: {
+      name: "violence_death",
+      displayName: "Violência – Morte",
+      description:
+        "Relatos sobre morte, falecimento ou execução intencional.",
+      color: "#c62828",
+      severity: "alta",
+      words: [
+        "morrer",
+        "morre",
+        "morri",
+        "morrerei",
+        "morte",
+        "morto",
+        "falecer",
+        "faleceu",
+        "falecendo",
+        "falecerá",
+        "assassinar",
+        "assassina",
+        "assassinei",
+        "assassinará",
+        "execução",
+        "executar",
+        "executa",
+        "executei",
+        "executará",
+        "cadáver",
+        "defunto",
+        "óbito"
+      ]
+    },
+    violence_injury: {
+      name: "violence_injury",
+      displayName: "Violência – Ferimentos",
+      description:
+        "Termos sobre ferimentos, doenças graves e lesões físicas.",
+      color: "#d84315",
+      severity: "alta",
+      words: [
+        "ferir",
+        "fere",
+        "feriu",
+        "ferirá",
+        "ferimento",
+        "machucar",
+        "machuca",
+        "machuquei",
+        "machucará",
+        "lesão",
+        "lesionado",
+        "doente",
+        "doença",
+        "enfermo",
+        "contusão",
+        "contundir",
+        "contunde",
+        "contundi",
+        "contundirá"
+      ]
+    },
+    violence_gore_major: {
+      name: "violence_gore_major",
+      displayName: "Violência – Gore severo",
+      description: "Exposição explícita de sangue, vísceras e mutilações.",
+      color: "#ad1457",
+      severity: "alta",
+      words: [
+        "sangue",
+        "sangrando",
+        "sangrou",
+        "sangrará",
+        "mutilação",
+        "mutilar",
+        "mutila",
+        "mutilei",
+        "mutilará",
+        "vísceras",
+        "órgãos expostos",
+        "entranhas",
+        "desmembrado"
+      ]
+    },
+    violence_gore_minor: {
+      name: "violence_gore_minor",
+      displayName: "Violência – Ferimentos leves",
+      description: "Arranhões, cortes e escoriações.",
+      color: "#f06292",
+      severity: "média",
+      words: [
+        "hematoma",
+        "arranhão",
+        "corte",
+        "cortando",
+        "cortou",
+        "cortará",
+        "escoriação",
+        "ferida leve"
+      ]
+    },
+    weapons: {
+      name: "weapons",
+      displayName: "Armas",
+      description: "Referências a armas de fogo ou armas brancas.",
+      color: "#6a1b9a",
+      severity: "alta",
+      words: [
+        "arma",
+        "armas",
+        "armado",
+        "desarmado",
+        "pistola",
+        "revólver",
+        "fuzil",
+        "ak-47",
+        "shotgun",
+        "metralhadora",
+        "glock",
+        "munição",
+        "bala",
+        "rajada",
+        "facão",
+        "faca",
+        "navalha",
+        "lança"
+      ]
+    },
+    military_conflict: {
+      name: "military_conflict",
+      displayName: "Conflito militar",
+      description: "Guerras, bombardeios e combates.",
+      color: "#283593",
+      severity: "alta",
+      words: [
+        "guerra",
+        "guerras",
+        "conflito",
+        "conflitos",
+        "bombardeio",
+        "bomba",
+        "ataque aéreo",
+        "tropas",
+        "invasão",
+        "invasões",
+        "frente de batalha",
+        "trincheira"
+      ]
+    },
+    terrorism: {
+      name: "terrorism",
+      displayName: "Terrorismo",
+      description: "Ataques extremistas e atentados.",
+      color: "#004d40",
+      severity: "alta",
+      words: [
+        "terrorismo",
+        "terrorista",
+        "extremista",
+        "radicalização",
+        "ataque terrorista",
+        "explosivo",
+        "atentado",
+        "célula terrorista"
+      ]
+    },
+    missing_persons: {
+      name: "missing_persons",
+      displayName: "Pessoas desaparecidas",
+      description: "Sequestros e desaparecimentos.",
+      color: "#00695c",
+      severity: "alta",
+      words: [
+        "desaparecido",
+        "desaparecida",
+        "sumiu",
+        "sumirá",
+        "desaparecer",
+        "sequestro",
+        "raptado",
+        "sequestrado",
+        "rapto"
+      ]
+    },
+    crime: {
+      name: "crime",
+      displayName: "Crimes",
+      description: "Atos criminosos e termos relacionados.",
+      color: "#2e7d32",
+      severity: "alta",
+      words: [
+        "crime",
+        "crimes",
+        "criminoso",
+        "criminosos",
+        "assalto",
+        "assaltar",
+        "assalta",
+        "assaltei",
+        "assaltará",
+        "roubo",
+        "roubar",
+        "roubou",
+        "roubará",
+        "golpe",
+        "estelionato",
+        "contrabando",
+        "tráfico",
+        "traficar",
+        "traficando",
+        "traficou"
+      ]
+    },
+    politics_affiliation: {
+      name: "politics_affiliation",
+      displayName: "Política",
+      description: "Menções a alinhamentos políticos ou ideológicos.",
+      color: "#558b2f",
+      severity: "média",
+      words: [
+        "petista",
+        "bolsonarista",
+        "comunista",
+        "socialista",
+        "fascista",
+        "nazista",
+        "extremista político",
+        "partidário",
+        "oposição",
+        "militante"
+      ]
+    },
+    rights_issues: {
+      name: "rights_issues",
+      displayName: "Direitos e opressão",
+      description: "Termos sobre discriminação e violações de direitos.",
+      color: "#ff6f00",
+      severity: "alta",
+      words: [
+        "discriminação",
+        "racismo",
+        "racista",
+        "xenofobia",
+        "xenófobo",
+        "homofobia",
+        "homofóbico",
+        "transfobia",
+        "transfóbico",
+        "violação de direitos",
+        "opressão"
+      ]
+    },
+    alcohol: {
+      name: "alcohol",
+      displayName: "Álcool",
+      description: "Termos ligados a bebidas alcoólicas.",
+      color: "#8d6e63",
+      severity: "média",
+      words: [
+        "álcool",
+        "alcoolismo",
+        "alcoólatra",
+        "embriagado",
+        "bebedeira",
+        "bebida alcoólica",
+        "bêbado",
+        "embriagar",
+        "embriaga",
+        "embriagou"
+      ]
+    },
+    pharmaceuticals: {
+      name: "pharmaceuticals",
+      displayName: "Medicamentos controlados",
+      description: "Remédios controlados, opioides e overdoses.",
+      color: "#4e342e",
+      severity: "média",
+      words: [
+        "remédio controlado",
+        "medicamento",
+        "opioide",
+        "sedativo",
+        "calmante",
+        "ansiolítico",
+        "tarja preta",
+        "overdose medicamentosa"
+      ]
+    },
+    drugs: {
+      name: "drugs",
+      displayName: "Drogas e nicotina",
+      description: "Substâncias ilícitas e derivados.",
+      color: "#1565c0",
+      severity: "média",
+      words: [
+        "maconha",
+        "baseadinho",
+        "beck",
+        "ganja",
+        "erva",
+        "cocaína",
+        "pó",
+        "carreirinha",
+        "crack",
+        "pedra",
+        "haxixe",
+        "heroína",
+        "metanfetamina",
+        "cristal",
+        "loló",
+        "lança-perfume",
+        "cigarro",
+        "nicotina",
+        "vaporizador",
+        "vape"
+      ]
+    },
+    sexual_content: {
+      name: "sexual_content",
+      displayName: "Conteúdo sexual",
+      description:
+        "Nudez, atividades sexuais e corpos de forma explícita.",
+      color: "#ffeb3b",
+      severity: "alta",
+      words: [
+        "sexo",
+        "sexual",
+        "sexualmente",
+        "ato sexual",
+        "transar",
+        "meter",
+        "foda",
+        "safadeza",
+        "sem roupa",
+        "pornográfico",
+        "ninfomaníaca",
+        "pornôzão",
+        "nudez",
+        "nu",
+        "nua",
+        "pelado",
+        "pelada",
+        "pornô",
+        "porno",
+        "pornografia",
+        "pornográfico",
+        "pênis",
+        "pau",
+        "rola",
+        "buceta",
+        "cu",
+        "vagina",
+        "peitos",
+        "seios",
+        "tesão",
+        "safado",
+        "safada",
+        "masturbação",
+        "masturbar",
+        "masturbou",
+        "masturbará",
+        "penetração",
+        "penetrar",
+        "xana",
+        "xereca",
+        "periquita",
+        "chana",
+        "penetra",
+        "penetrou",
+        "orgasmo",
+        "pênis",
+        "piroca",
+        "jeba",
+        "cavalgada",
+        "gozar",
+        "dar o cu",
+        "meter no cu",
+        "penetração",
+        "goza",
+        "gozou",
+        "boquete",
+        "chupada",
+        "foder",
+        "fode",
+        "fodeu",
+        "foderá",
+        "ânus",
+      
+
+      ],
+      variants: {
+        sexo: ["sex"],
+        pornografia: ["porno", "porn"],
+        foder: ["fod", "fuder"]
+      }
+    },
+    profanity: {
+      name: "profanity",
+      displayName: "Profanidade",
+      description: "Palavrões e linguagem ofensiva.",
+      color: "#ff8a80",
+      severity: "média",
+      words: [
+        "caralho",
+        "porra",
+        "puta",
+        "putaria",
+        "foda-se",
+        "fodido",
+        "merda",
+        "bosta",
+        "cacete",
+        "treta",
+        "babaca",
+        "desgraça",
+        "desgraçado",
+        "pau no cu",
+        "arrombado",
+        "vai tomar no cu"
+      ]
+    },
+    emotional_distress: {
+      name: "emotional_distress",
+      displayName: "Sofrimento emocional",
+      description:
+        "Depressão, ansiedade, desespero e termos correlatos.",
+      color: "#7b1fa2",
+      severity: "média",
+      words: [
+        "depressão",
+        "deprimido",
+        "deprimida",
+        "ansiedade",
+        "ansioso",
+        "ansiosa",
+        "pânico",
+        "desesperado",
+        "desesperada",
+        "sofrimento",
+        "trauma",
+        "traumatizado",
+        "triste",
+        "tristeza",
+        "sem esperança",
+        "desgosto"
+      ]
+    },
+    property_damage: {
+      name: "property_damage",
+      displayName: "Danos materiais",
+      description: "Incêndios, explosões e destruição de propriedade.",
+      color: "#5d4037",
+      severity: "média",
+      words: [
+        "incêndio",
+        "queimar",
+        "queimado",
+        "queimará",
+        "explosão",
+        "explodir",
+        "explodiu",
+        "explodirá",
+        "destruição",
+        "destruir",
+        "destruiu",
+        "destruirá",
+        "desabamento",
+        "saqueamento"
+      ]
+    }
+  };
+
+  const SharedVocabulary = {
+    categories,
+    listCategoryKeys() {
+      return Object.keys(categories);
+    },
+    getCategory(key) {
+      return categories[key];
+    }
+  };
+
+  if (typeof self !== "undefined") {
+    self.SharedVocabulary = SharedVocabulary;
+  }
+})();

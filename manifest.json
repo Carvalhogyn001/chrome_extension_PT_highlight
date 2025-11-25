@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Portuguese Word Highlighter",
+  "version": "2.0",
+  "description": "Automatically highlights specific Portuguese words on selected websites.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "PT Word Highlighter",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "shared/highlightStyles.js",
+        "shared/vocabulary.js",
+        "shared/settings.js",
+        "shared/vocabularyTelemetry.js",
+        "contentScript.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["vocabulary/feeds/*.json"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+
+}

@@ -1,0 +1,15 @@
+{
+  "feedId": "community",
+  "categories": [
+    {
+      "category": "profanity",
+      "words": ["boceta", "fedorento"],
+      "color": "#ff8a80"
+    },
+    {
+      "category": "selfharm",
+      "words": ["me matar", "não aguento mais"],
+      "color": "#4a148c"
+    }
+  ]
+}
